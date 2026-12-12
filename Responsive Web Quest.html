@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Responsive Web Quest</title>
+<meta name="claude:search" content="Presentasi interaktif bergaya game petualangan untuk kelas hands-on Responsive Website. Peserta menyalin kode HTML dan CSS awal ke VS Code, melihat tampilan berantakan di ukuran mobile dan tablet, lalu memperbaikinya langkah demi langkah dengan viewport, lebar fleksibel, flexbox, dan media query. Mirip slide tutorial berlevel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--bg:#eef0ff;--panel:#fff;--ink:#1b1b3a;--mut:#5a5a82;--acc:#6c4cf1;--gold:#f5b400;--ok:#14a55b;--line:#d9dcf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12122b;--panel:#1c1c42;--ink:#eceaff;--mut:#a9a8d6;--acc:#9b87ff;--line:#33336b}}
+:root[data-theme="dark"]{--bg:#12122b;--panel:#1c1c42;--ink:#eceaff;--mut:#a9a8d6;--acc:#9b87ff;--line:#33336b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pix{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5}
+#lv{font-size:11px;color:var(--gold);background:#1b1b3a;padding:8px 10px;border-radius:6px}
+.bar{flex:1;min-width:120px;height:14px;background:var(--line);border-radius:8px;overflow:hidden}
+#xp{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold));transition:width .4s}
+.stage{background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--acc)}
+h1,h2{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5;margin:0 0 14px}
+h1{font-size:clamp(16px,4.5vw,26px)}h2{font-size:clamp(13px,3.4vw,18px)}
+h3{margin:18px 0 6px;font-size:16px;color:var(--acc)}
+.title{text-align:center;padding:20px 0}.big{font-size:56px}
+.quest{border-left:5px solid var(--gold);background:rgba(245,180,0,.12);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:.92em}
+.file{display:flex;justify-content:space-between;align-items:center;background:#2a2d4f;color:#ffd866;padding:6px 10px;border-radius:8px 8px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;margin-top:12px}
+.cp{font:inherit;font-size:12px;background:var(--gold);color:#1b1b3a;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+pre{margin:0;background:#0f1226;color:#e6e8ff;padding:12px;border-radius:0 0 8px 8px;overflow-x:auto;font-size:13px;line-height:1.5}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.why li b{color:var(--acc)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp div{border:2px solid var(--line);border-radius:10px;padding:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{font-family:"Press Start 2P",ui-monospace,monospace;font-size:12px;padding:12px 16px;border:3px solid var(--ink);border-radius:10px;background:var(--gold);color:#1b1b3a;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.chk label{display:block;margin:6px 0;cursor:pointer}
+.win{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud"><span id="lv" class="pix"></span><div class="bar"><div id="xp"></div></div></div>
+  <main class="stage" id="stage"></main>
+  <div class="nav"><button class="btn" id="prev">◀ Kembali</button><button class="btn" id="next">Lanjut ▶</button></div>
+</div>
+<script>
+const C={
+idx:`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jelajah Sulawesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>Jelajah</h2>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Destinasi</a>
+      <a href="#">Tentang</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Jelajahi Keindahan Sulawesi</h1>
+    <p>Temukan pantai, gunung, dan budaya yang memukau.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card"><h3>Pantai</h3><p>Pasir putih dan laut biru jernih.</p></div>
+    <div class="card"><h3>Gunung</h3><p>Pemandangan hijau dan udara sejuk.</p></div>
+    <div class="card"><h3>Budaya</h3><p>Tradisi dan kuliner khas daerah.</p></div>
+  </section>
+
+  <footer>© 2026 Jelajah Sulawesi</footer>
+</body>
+</html>`,
+css:`* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
+
+header { width: 960px; height: 70px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; }
+nav a { margin-left: 24px; text-decoration: none; color: #222; }
+
+.hero { width: 960px; height: 300px; margin: 20px auto; padding: 60px;
+  background: #2a6df4; color: #fff; border-radius: 12px; }
+.hero h1 { font-size: 48px; margin-bottom: 12px; }
+
+.cards { width: 960px; margin: 20px auto; display: flex; }
+.card { width: 300px; height: 180px; margin-right: 30px; padding: 20px;
+  background: #fff; border-radius: 12px; }
+
+footer { width: 960px; margin: 30px auto; text-align: center; color: #666; }`,
+s1:`<meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+s2:`/* Cari SEMUA "width: 960px;" (di header, .hero, .cards, footer), ganti dengan: */
+width: 90%;
+max-width: 960px;
+
+/* Di .hero, cari "height: 300px;", ganti dengan: */
+min-height: 300px;`,
+s3:`.cards { width: 90%; max-width: 960px; margin: 20px auto;
+  display: flex; flex-wrap: wrap; gap: 20px; }
+.card { flex: 1 1 250px; min-height: 180px; padding: 20px;
+  background: #fff; border-radius: 12px; }`,
+s4:`/* Tablet */
+@media (max-width: 768px) {
+  .hero { padding: 40px; }
+  .hero h1 { font-size: 36px; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  header { flex-direction: column; height: auto; padding: 12px 0; }
+  nav a { margin: 0 10px; }
+  .hero { padding: 28px; }
+  .hero h1 { font-size: 28px; }
+}`};
+
+const S=[
+{l:'START',h:`<div class="title"><div class="big">🎮</div><h1>RESPONSIVE WEB QUEST</h1><p>Petualangan mengubah halaman web yang berantakan menjadi rapi di semua layar.</p><p class="pix" style="font-size:11px;color:var(--acc)">▶ TEKAN “LANJUT” UNTUK START TO LEARN</p></div>`},
+{l:'LEVEL 1',h:`<h2>Apa itu Responsive Web?</h2><p>Website responsif adalah website yang <b>tampilannya menyesuaikan diri</b> dengan ukuran layar pengguna: HP, tablet, maupun laptop, tanpa perlu dibuat tiga versi berbeda.</p><h3>🎯 Tujuan kita hari ini</h3><ul class="why"><li><b>Satu kode, semua layar:</b> cukup satu file HTML dan CSS.</li><li><b>Nyaman dibaca:</b> teks tidak kekecilan, tidak perlu geser-geser ke samping.</li><li><b>Pengalaman pengguna lebih baik:</b> sebagian besar pengunjung membuka web lewat HP.</li></ul><div class="quest"><b>Misi hari ini:</b> ubah halaman wisata yang berantakan di HP menjadi rapi di mobile, tablet, dan desktop.</div>`},
+{l:'LEVEL 2',h:`<h2>Let’s Practice! (1/2)</h2><p><b>Siapkan arena:</b> buat folder baru bernama <code>quest-responsif</code>, buka di <b>VS Code</b>, lalu buat dua file di dalamnya: <code>index.html</code> dan <code>style.css</code>.</p><p>Salin kode ini ke file <b>index.html</b>:</p>[[idx|index.html]]`},
+{l:'LEVEL 2',h:`<h2>Let’s Practice! (2/2)</h2><p>Sekarang salin kode ini ke file <b>style.css</b> (satu folder dengan index.html):</p>[[css|style.css]]<div class="quest"><b>Simpan kedua file</b> (Ctrl+S), lalu buka <code>index.html</code> di Chrome (klik kanan → <i>Open with Live Server</i>, atau klik dua kali file-nya).</div>`},
+{l:'LEVEL 3',h:`<h2>Intip di Layar Kecil 👀</h2><ol><li>Di Chrome, tekan <code>F12</code> untuk membuka DevTools.</li><li>Tekan <code>Ctrl + Shift + M</code> (Mac: <code>Cmd + Shift + M</code>) untuk mode perangkat.</li><li>Di bagian atas halaman, atur ukuran ke <b>375</b> px lebar (<b>mobile</b>), lihat hasilnya.</li><li>Ubah lagi ke <b>768</b> px (<b>tablet</b>), lihat hasilnya.</li></ol><div class="quest"><b>Misi:</b> kamu akan melihat tampilan yang <b>berantakan</b>. Catat minimal 3 masalah yang kamu temukan!</div><div class="cmp"><div><b>👾 Musuh yang mungkin muncul</b><br>Tulisan kecil sekali, konten terpotong, kartu menyempit tidak wajar.</div><div><b>💡 Petunjuk</b><br>Layar sempit tapi lebar elemen dikunci 960px, itu sumber masalahnya.</div></div>`},
+{l:'LEVEL 4-A',h:`<h2>Let’s Make It Responsive! (1/4)</h2><h3>Langkah 1: Pasang viewport</h3><p>Di <b>index.html</b>, tambahkan baris ini di dalam <code>&lt;head&gt;</code>, tepat di bawah <code>&lt;meta charset&gt;</code>:</p>[[s1|index.html]]<ul class="why"><li><b>Fungsi:</b> memberi tahu browser HP agar memakai <b>lebar layar sebenarnya</b>, bukan berpura-pura jadi layar desktop lalu mengecilkannya.</li><li><b>width=device-width</b> = ikuti lebar perangkat. <b>initial-scale=1.0</b> = tanpa zoom awal.</li></ul><div class="quest">Simpan dan refresh. Teks kini terlihat normal, tapi muncul <b>scroll ke samping</b>. Lanjut ke langkah berikutnya!</div>`},
+{l:'LEVEL 4-B',h:`<h2>Let’s Make It Responsive! (2/4)</h2><h3>Langkah 2: Lebar fleksibel</h3><p>Di <b>style.css</b>, ganti nilai lebar tetap:</p>[[s2|style.css]]<ul class="why"><li><b>width: 90%</b> = lebar mengikuti ukuran layar (90% dari lebar layar).</li><li><b>max-width: 960px</b> = di layar besar tidak melebihi 960px, jadi tetap rapi di laptop.</li><li><b>min-height</b> = tinggi minimal, bukan tinggi kaku, sehingga teks tidak meluber keluar kotak.</li></ul>`},
+{l:'LEVEL 4-C',h:`<h2>Let’s Make It Responsive! (3/4)</h2><h3>Langkah 3: Kartu yang bisa turun baris</h3><p>Di <b>style.css</b>, ganti aturan <code>.cards</code> dan <code>.card</code> lama dengan ini:</p>[[s3|style.css]]<ul class="why"><li><b>flex-wrap: wrap</b> = kalau tidak muat, kartu boleh pindah ke baris bawah.</li><li><b>gap: 20px</b> = jarak antar kartu (pengganti margin-right).</li><li><b>flex: 1 1 250px</b> = tiap kartu minimal sekitar 250px, lalu melebar mengisi ruang yang tersisa.</li></ul>`},
+{l:'LEVEL 4-D',h:`<h2>Let’s Make It Responsive! (4/4)</h2><h3>Langkah 4: Media query</h3><p>Tambahkan di <b>bagian paling bawah</b> file <b>style.css</b>:</p>[[s4|style.css]]<ul class="why"><li><b>@media (max-width: 768px)</b> = aturan di dalamnya hanya berlaku saat lebar layar 768px <b>atau kurang</b> (tablet).</li><li><b>@media (max-width: 600px)</b> = berlaku untuk layar HP.</li><li><b>flex-direction: column</b> = menu pindah ke bawah logo agar tidak sesak.</li><li>Ukuran judul dan padding diperkecil agar proporsional di layar kecil.</li></ul>`},
+{l:'BOSS',h:`<h2>Boss Level: Uji Hasilmu! 🏆</h2><p>Buka DevTools mode perangkat dan cek tiga ukuran ini. Centang kalau sudah lolos:</p><div class="chk"><label><input type="checkbox"> <b>375px (mobile):</b> tidak ada scroll ke samping, kartu tersusun 1 kolom, menu rapi</label><label><input type="checkbox"> <b>768px (tablet):</b> kartu tersusun 2 kolom, judul tetap proporsional</label><label><input type="checkbox"> <b>1280px (desktop):</b> kartu 3 kolom, konten di tengah maksimal 960px</label></div><h3>⭐ Bonus challenge</h3><ul><li>Ubah warna hero menjadi hijau hanya di layar mobile.</li><li>Tambah satu kartu lagi (Kuliner) dan lihat bagaimana layout menyesuaikan diri.</li><li>Tambah breakpoint baru di <code>480px</code>.</li></ul><p class="win">🎉 Quest complete! Kamu sudah membuat website yang responsif.</p>`}
+];
+
+let i=0;const $=id=>document.getElementById(id);
+function cp(t,b){const ok=()=>{b.textContent='✓ Tersalin';setTimeout(()=>b.textContent='Salin',1500)};
+const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};
+try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+function render(){
+  const s=S[i];$('lv').textContent=s.l;$('lv').className='pix';
+  $('xp').style.width=(i/(S.length-1)*100)+'%';
+  $('stage').innerHTML=s.h.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<div class="code" data-k="$1" data-f="$2"></div>');
+  document.querySelectorAll('.code').forEach(d=>{
+    const t=C[d.dataset.k];
+    d.innerHTML='<div class="file"><span>📄 '+d.dataset.f+'</span><button class="cp">Salin</button></div><pre></pre>';
+    d.querySelector('pre').textContent=t;
+    const b=d.querySelector('.cp');b.onclick=()=>cp(t,b);
+  });
+  $('prev').disabled=i===0;
+  $('next').textContent=i===S.length-1?'↺ Main lagi':'Lanjut ▶';
+  window.scrollTo(0,0);
+}
+$('next').onclick=()=>{i=i===S.length-1?0:i+1;render()};
+$('prev').onclick=()=>{if(i>0){i--;render()}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+</script>
+</body>
+</html>
